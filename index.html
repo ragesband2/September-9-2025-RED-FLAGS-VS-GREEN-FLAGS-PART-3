@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Red Flags vs Green Flags</title>
+<style>
+  /* Title Styles */
+  .title-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px 0;
+  }
+  
+  .main-title {
+    color: white;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-shadow: 0 0 10px cyan, 0 0 20px magenta, 0 0 30px red;
+    margin: 0;
+    letter-spacing: 2px;
+    animation: textGlow 2s ease infinite;
+  }
+  
+  /* Red Flags vs Green Flags Layout */
+  .content-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    height: calc(100vh - 100px); /* Adjust height to account for title */
+    padding: 0 20px 20px 20px;
+  }
+  
+  .section {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    margin: 0 10px;
+  }
+  
+  .divider {
+    width: 4px;
+    background: linear-gradient(to bottom, magenta, deeppink, red, purple);
+    margin: 0 10px;
+    border-radius: 2px;
+  }
+  
+  h2 {
+    color: white;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #424242;
+    text-align: center;
+    animation: textGlow 2s ease infinite;
+  }
+  
+  .red-section h2 {
+    color: #ff6b6b;
+  }
+  
+  .green-section h2 {
+    color: #51cf66;
+  }
+  
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  li {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    animation: textGlow 2s ease infinite;
+    transition: text-shadow 0.3s ease, transform 0.3s ease;
+  }
+  
+  li:hover {
+    text-shadow: 0 0 15px cyan, 0 0 25px magenta, 0 0 35px red;
+    transform: scale(1.02);
+    cursor: pointer;
+  }
+  
+  .red-section li {
+    border-left: 4px solid #ff6b6b;
+  }
+  
+  .green-section li {
+    border-left: 4px solid #51cf66;
+  }
+  
+  .number {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    background-color: #333;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    margin-right: 10px;
+    font-weight: bold;
+  }
+  
+  .red-section .number {
+    background-color: #d32f2f;
+  }
+  
+  .green-section .number {
+    background-color: #388e3c;
+  }
+  
+  /* Background Animation Styles */
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: black;
+    position: relative;
+    font-family: Arial, sans-serif;
+  }
+  
+  .background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('1.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease;
+    opacity: 1;
+    z-index: 1;
+  }
+  
+  .gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 255, 0.4);
+    animation: bodyGradient 10s infinite linear;
+    z-index: 2;
+  }
+  
+  .border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 10px solid transparent;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(45deg, magenta, deeppink, red, purple);
+    border-image-repeat: stretch;
+    margin: 0;
+    animation: borderPulse 10s infinite linear;
+    z-index: 3;
+  }
+  
+  @keyframes textGlow {
+    0% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+    33% { text-shadow: 0 0 5px magenta, 0 0 10px magenta, 0 0 15px magenta; }
+    66% { text-shadow: 0 0 5px red, 0 0 10px red, 0 0 15px red; }
+    100% { text-shadow: 0 0 5px cyan, 0 0 10px cyan, 0 0 15px cyan; }
+  }
+  
+  @keyframes bodyGradient {
+    0% { background: rgba(255, 0, 255, 0.4); }
+    8.33% { background: rgba(255, 127, 0, 0.4); }
+    16.66% { background: rgba(255, 255, 0, 0.4); }
+    25% { background: rgba(127, 255, 0, 0.4); }
+    33.33% { background: rgba(0, 255, 127, 0.4); }
+    41.66% { background: rgba(0, 255, 255, 0.4); }
+    50% { background: rgba(0, 127, 255, 0.4); }
+    58.33% { background: rgba(0, 0, 255, 0.4); }
+    66.66% { background: rgba(127, 0, 255, 0.4); }
+    75% { background: rgba(255, 0, 255, 0.4); }
+    83.33% { background: rgba(255, 0, 127, 0.4); }
+    91.66% { background: rgba(255, 127, 0, 0.4); }
+    100% { background: rgba(255, 0, 255, 0.4); }
+  }
+  
+  @keyframes borderPulse {
+    0% { border-color: rgba(255, 0, 255, 0.8); }
+    8.33% { border-color: rgba(255, 127, 0, 0.8); }
+    16.66% { border-color: rgba(255, 255, 0, 0.8); }
+    25% { border-color: rgba(127, 255, 0, 0.8); }
+    33.33% { border-color: rgba(0, 255, 127, 0.8); }
+    41.66% { border-color: rgba(0, 255, 255, 0.8); }
+    50% { border-color: rgba(0, 127, 255, 0.8); }
+    58.33% { border-color: rgba(0, 0, 255, 0.8); }
+    66.66% { border-color: rgba(127, 0, 255, 0.8); }
+    75% { border-color: rgba(255, 0, 255, 0.8); }
+    83.33% { border-color: rgba(255, 0, 127, 0.8); }
+    91.66% { border-color: rgba(255, 127, 0, 0.8); }
+    100% { border-color: rgba(255, 0, 255, 0.8); }
+  }
+</style>
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background"></div>
+  <div class="gradient-overlay"></div>
+  <div class="border"></div>
+  
+  <!-- Title at Top Center with Continuous Glow Animation -->
+  <div class="title-container">
+    <h1 class="main-title">RED FLAGS VS GREEN FLAGS PART 3</h1>
+  </div>
+  
+  <!-- Red Flags vs Green Flags Content -->
+  <div class="content-container">
+    <!-- Left Section: Red Flags -->
+    <div class="section red-section">
+      <h2>Maling Tao / Red Flags</h2>
+      <ul>
+        <li style="animation-delay: 0s;"><span class="number">1</span> Hindi kita mahal monogamy</li>
+        <li style="animation-delay: 0.1s;"><span class="number">2</span> Bigamy = Hindi kita mahal katangahan</li>
+        <li style="animation-delay: 0.2s;"><span class="number">3</span> Sirain ang trust nya</li>
+        <li style="animation-delay: 0.3s;"><span class="number">4</span> Gawing tanga ang 1 is to 1.</li>
+        <li style="animation-delay: 0.4s;"><span class="number">5</span> Ex vs bago may third party na ex ko hayop ka.</li>
+        <li style="animation-delay: 0.5s;"><span class="number">6</span> 7 years itch of marriage nauwi sa wala wag balikan ang ex mono at ex biga.</li>
+        <li style="animation-delay: 0.6s;"><span class="number">7</span> Selos kamo hanap agad iba.</li>
+        <li style="animation-delay: 0.7s;"><span class="number">8</span> Iwan si ex hanap agad iba</li>
+        <li style="animation-delay: 0.8s;"><span class="number">9</span> divorce sa monogamy.</li>
+        <li style="animation-delay: 0.9s;"><span class="number">10</span> annulment papers sa bigamy.</li>
+        <li style="animation-delay: 1.0s;"><span class="number">11</span> pinagkalat may third party nayan.</li>
+        <li style="animation-delay: 1.1s;"><span class="number">12</span> binusted ka busted na kita.</li>
+        <li style="animation-delay: 1.2s;"><span class="number">13</span> egg cell naging ex cell nina third party.</li>
+        <li style="animation-delay: 1.3s;"><span class="number">14</span> mangalunya ka choice mo yun DNA tayo kung ex tatay ako copy paste hindi na kita mahal.</li>
+        <li style="animation-delay: 1.4s;"><span class="number">15</span> ayaw ko na ng kasal gusto ko void marriage kung hindi ka faithful ex kinasal kay third party move on ka na.</li>
+        <li style="animation-delay: 1.5s;"><span class="number">16</span> mas tanga si ex monogamy at ex bigamy hindi makamove on</li>
+      </ul>
+    </div>
+    
+    <!-- Vertical Divider -->
+    <div class="divider"></div>
+    
+    <!-- Right Section: Green Flags -->
+    <div class="section green-section">
+      <h2>Tamang Tao / Green Flags</h2>
+      <ul>
+        <li style="animation-delay: 0.2s;"><span class="number">1</span> Mahal ko sila huwag ka stick sa 1 is to 1 maiwan ang isa marami masaya.</li>
+        <li style="animation-delay: 0.3s;"><span class="number">2</span> Kalokohan lahatin mo na kung mahal nila ako samahan mo sila kasi hindi sila tanga. kung may tanga sila yung nang-iwan yung mga bago walang kasalanan</li>
+        <li style="animation-delay: 0.4s;"><span class="number">3</span> Maraming trust sa kabila kasi lahat loyal at imbitado sila sa party kapag sila nagshare ako rin pantay share feelings ko sa kanila.</li>
+        <li style="animation-delay: 0.5s;"><span class="number">4</span> Walang kompetisyon at walang selosan lahat imbitado sa third party.</li>
+        <li style="animation-delay: 0.6s;"><span class="number">5</span> Matuto mangalahati sa bago para kapag natauhan si ex ang gusto ni third party iwan si ex marami pang bagong darating.</li>
+        <li style="animation-delay: 0.7s;"><span class="number">6</span> Bagong taon bagong ex sa loob ng 10 years 3,650 na mga karelasyon ko kasama na 90 jowas in 3 month rule pati si polygamy, third party, third wheel, rebound, concubinage.</li>
+        <li style="animation-delay: 0.8s;"><span class="number">7</span> Kapag sya nakipagbreak makikipagbalikan ako sa polygamy doon masaya kasi marami sa 1 is to 1 iwan si ex focus sa mga bago.</li>
+        <li style="animation-delay: 0.9s;"><span class="number">8</span> Mahalin silang lahat polygamy rebound edi ok para wasakin feelings nina ex sa trash can</li>
+        <li style="animation-delay: 1.0s;"><span class="number">9</span> Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e</li>
+        <li style="animation-delay: 1.1s;"><span class="number">10</span> Anong mahal kita kasi hindi makamove on mahal ko sila kaya huwag kang duwag.</li>
+        <li style="animation-delay: 1.2s;"><span class="number">11</span> Hindi pinagkalat basta walang kasal lahat imbitado sa loob ng party.</li>
+        <li style="animation-delay: 1.3s;"><span class="number">12</span> busted and isa lang focus na tayo sa lahat polygamy era panalo.</li>
+        <li style="animation-delay: 1.4s;"><span class="number">13</span> kapag yung A first love hindi nagwork hanggang sa z na huling pag-ibig lahatin mo na lahat ng mga baraha marami masaya kung yung iba nagbago at hindi ka mahal diretso impiyerno yung mga nang-iwan sa ere.</li>
+        <li style="animation-delay: 1.5s;"><span class="number">14</span> Kung gusto mo makipagkaibigan sa ibang mga babae jowain mo na silang lahat para kapag may third party sumulpot sa mga ex natin atlis sila naging first love mo sila lang wala ng iba. Kasi kung hindi mo sila minahal at taken sa iba kasalanan mo nayun. anong 1 is to 1 mag-1 is to many ka nalang.</li>
+        <li style="animation-delay: 1.6s;"><span class="number">15</span> Kasi kapag pinakasal mo pa ex mo na may third party hindi para sayo ang 1 is to 1 sa maraming karelasyon ka nalang ang mahalaga yung trust hindi rejection.</li>
+        <li style="animation-delay: 1.7s;"><span class="number">16</span> Hindi kita mahal impiyerno kasi mahal ko sila mapapatawad ko sila kasi langit yung pagmamahal nila sakin lahat ng yan hindi sa piling ng iba</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    const background = document.querySelector('.background');
+    const totalImages = 13; 
+    let index = 1;
+    
+    function changeImages() {
+      setInterval(() => {
+        background.style.transition = 'opacity 1s ease';
+        background.style.opacity = 0;
+        setTimeout(() => {
+          background.style.backgroundImage = `url('${index}.jpeg')`;
+          background.style.opacity = 1;
+          index = (index % totalImages) + 1;
+        }, 1000);
+      }, 4000);
+    }
+    
+    changeImages();
+  </script>
+</body>
+</html>
